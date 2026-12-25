@@ -2,6 +2,13 @@ const VALID_PRIORITIES = new Set(["low", "medium", "high"]);
 const VALID_FILTERS = new Set(["all", "active", "completed"]);
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+function isValidIsoDate(value) {
+  if (typeof value !== "string" || !DATE_PATTERN.test(value)) return false;
+  const [y, m, d] = value.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 export function parseTaskId(raw) {
   if (!/^\d+$/.test(String(raw))) return null;
   const id = Number(raw);
@@ -27,8 +34,8 @@ export function validateCreateInput(body) {
 
   let dueDate = null;
   if (body.dueDate !== undefined && body.dueDate !== null && body.dueDate !== "") {
-    if (typeof body.dueDate !== "string" || !DATE_PATTERN.test(body.dueDate)) {
-      return { error: "Due date must be in YYYY-MM-DD format" };
+    if (!isValidIsoDate(body.dueDate)) {
+      return { error: "Due date must be a valid YYYY-MM-DD date" };
     }
     dueDate = body.dueDate;
   }
@@ -71,10 +78,10 @@ export function validateUpdateInput(body) {
   if ("dueDate" in body) {
     if (body.dueDate === null || body.dueDate === "") {
       data.dueDate = null;
-    } else if (typeof body.dueDate === "string" && DATE_PATTERN.test(body.dueDate)) {
+    } else if (isValidIsoDate(body.dueDate)) {
       data.dueDate = body.dueDate;
     } else {
-      return { error: "Due date must be in YYYY-MM-DD format" };
+      return { error: "Due date must be a valid YYYY-MM-DD date" };
     }
   }
 
@@ -104,6 +111,9 @@ export function validateListQuery(searchParams) {
 export function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store, max-age=0",
+    },
   });
 }

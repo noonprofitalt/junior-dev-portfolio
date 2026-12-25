@@ -75,28 +75,43 @@ export function createTaskRepository(query) {
     },
 
     async update(id, updates) {
-      const existing = await this.getById(id);
-      if (!existing) return null;
+      const setClauses = [];
+      const params = [];
 
-      const next = {
-        title: updates.title ?? existing.title,
-        description: updates.description ?? existing.description,
-        priority: updates.priority ?? existing.priority,
-        dueDate: updates.dueDate !== undefined ? updates.dueDate : existing.dueDate,
-        completed: updates.completed !== undefined ? updates.completed : existing.completed,
-      };
+      if (updates.title !== undefined) {
+        params.push(updates.title);
+        setClauses.push(`title = $${params.length}`);
+      }
+      if (updates.description !== undefined) {
+        params.push(updates.description);
+        setClauses.push(`description = $${params.length}`);
+      }
+      if (updates.priority !== undefined) {
+        params.push(updates.priority);
+        setClauses.push(`priority = $${params.length}`);
+      }
+      if (updates.dueDate !== undefined) {
+        params.push(updates.dueDate || null);
+        setClauses.push(`due_date = $${params.length}`);
+      }
+      if (updates.completed !== undefined) {
+        params.push(Boolean(updates.completed));
+        setClauses.push(`completed = $${params.length}`);
+      }
 
+      if (setClauses.length === 0) {
+        return this.getById(id);
+      }
+
+      params.push(id);
+      const idIdx = params.length;
       const rows = await query(
         `UPDATE tasks
-         SET title = $1,
-             description = $2,
-             priority = $3,
-             due_date = $4,
-             completed = $5,
+         SET ${setClauses.join(", ")},
              updated_at = NOW()
-         WHERE id = $6
+         WHERE id = $${idIdx}
          RETURNING id, title, description, priority, due_date, completed, created_at, updated_at`,
-        [next.title, next.description, next.priority, next.dueDate || null, next.completed, id]
+        params
       );
       return mapRow(rows[0]);
     },

@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createTask, deleteTask, listTasks, updateTask } from "./api";
 import type { Task, TaskFilter, TaskPriority } from "./types";
 
@@ -9,12 +9,21 @@ const FILTERS: { value: TaskFilter; label: string }[] = [
   { value: "completed", label: "Completed" },
 ];
 
+function sortTasks(items: Task[]): Task[] {
+  return [...items].sort((a, b) => Number(a.completed) - Number(b.completed) || b.id - a.id);
+}
+
 export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Per-task busy guard to prevent duplicate clicks / racing mutations
+  const [busyIds, setBusyIds] = useState<Set<number>>(() => new Set());
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
 
   // Create form state
   const [title, setTitle] = useState("");
@@ -30,29 +39,78 @@ export default function App() {
   const [editPriority, setEditPriority] = useState<TaskPriority>("medium");
   const [editDueDate, setEditDueDate] = useState("");
 
-  const loadTasks = useCallback(async () => {
-    setLoading(true);
+  // Request cancellation + sequence guard so stale GET responses never overwrite newer state
+  const fetchAbortRef = useRef<AbortController | null>(null);
+  const fetchSeqRef = useRef(0);
+
+  const setTaskBusy = useCallback((id: number, busy: boolean) => {
+    setBusyIds((prev) => {
+      const next = new Set(prev);
+      if (busy) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+
+  const loadTasks = useCallback(async (isInitial = false) => {
+    fetchAbortRef.current?.abort();
+    const controller = new AbortController();
+    fetchAbortRef.current = controller;
+    const seq = ++fetchSeqRef.current;
+
+    if (isInitial) setInitialLoading(true);
+    else setSyncing(true);
     setError(null);
+
     try {
-      const data = await listTasks(filter, search);
-      setTasks(data);
+      const data = await listTasks(controller.signal);
+      if (seq === fetchSeqRef.current) {
+        setTasks(sortTasks(data));
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load tasks");
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (seq === fetchSeqRef.current) {
+        setError(err instanceof Error ? err.message : "Failed to load tasks");
+      }
     } finally {
-      setLoading(false);
+      if (seq === fetchSeqRef.current) {
+        setInitialLoading(false);
+        setSyncing(false);
+      }
     }
-  }, [filter, search]);
+  }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      void loadTasks();
-    }, search ? 200 : 0);
-    return () => clearTimeout(timer);
-  }, [loadTasks, search]);
+    void loadTasks(true);
+    return () => {
+      fetchAbortRef.current?.abort();
+    };
+  }, [loadTasks]);
+
+  // Client-side instant filtering & search (zero lag, zero flicker)
+  const visibleTasks = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return tasks.filter((task) => {
+      if (filter === "active" && task.completed) return false;
+      if (filter === "completed" && !task.completed) return false;
+      if (query) {
+        const hayTitle = task.title.toLowerCase();
+        const hayDesc = task.description.toLowerCase();
+        return hayTitle.includes(query) || hayDesc.includes(query);
+      }
+      return true;
+    });
+  }, [tasks, filter, search]);
+
+  const counts = useMemo(() => {
+    const completed = tasks.filter((t) => t.completed).length;
+    return { total: tasks.length, active: tasks.length - completed, completed };
+  }, [tasks]);
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
-    if (!title.trim()) {
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) {
       setError("Please enter a task title.");
       return;
     }
@@ -60,17 +118,17 @@ export default function App() {
     setSubmitting(true);
     setError(null);
     try {
-      await createTask({
-        title: title.trim(),
+      const created = await createTask({
+        title: trimmedTitle,
         description: description.trim(),
         priority,
         dueDate: dueDate || null,
       });
+      setTasks((prev) => sortTasks([created, ...prev.filter((t) => t.id !== created.id)]));
       setTitle("");
       setDescription("");
       setPriority("medium");
       setDueDate("");
-      await loadTasks();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create task");
     } finally {
@@ -79,16 +137,32 @@ export default function App() {
   }
 
   async function handleToggleComplete(task: Task) {
+    if (busyIds.has(task.id)) return;
+    const nextCompleted = !task.completed;
+
     setError(null);
+    setTaskBusy(task.id, true);
+    // Optimistic update for instant response
+    setTasks((prev) =>
+      sortTasks(prev.map((t) => (t.id === task.id ? { ...t, completed: nextCompleted } : t)))
+    );
+
     try {
-      await updateTask(task.id, { completed: !task.completed });
-      await loadTasks();
+      const updated = await updateTask(task.id, { completed: nextCompleted });
+      setTasks((prev) => sortTasks(prev.map((t) => (t.id === task.id ? updated : t))));
     } catch (err) {
+      // Roll back on failure
+      setTasks((prev) =>
+        sortTasks(prev.map((t) => (t.id === task.id ? { ...t, completed: task.completed } : t)))
+      );
       setError(err instanceof Error ? err.message : "Failed to update task");
+    } finally {
+      setTaskBusy(task.id, false);
     }
   }
 
   function startEdit(task: Task) {
+    setConfirmDeleteId(null);
     setEditingId(task.id);
     setEditTitle(task.title);
     setEditDescription(task.description);
@@ -101,43 +175,65 @@ export default function App() {
     setEditingId(null);
   }
 
-  async function handleSaveEdit(e: FormEvent, id: number) {
+  async function handleSaveEdit(e: FormEvent, task: Task) {
     e.preventDefault();
-    if (!editTitle.trim()) {
+    if (busyIds.has(task.id)) return;
+
+    const trimmedTitle = editTitle.trim();
+    if (!trimmedTitle) {
       setError("Task title cannot be empty.");
       return;
     }
 
+    const patch = {
+      title: trimmedTitle,
+      description: editDescription.trim(),
+      priority: editPriority,
+      dueDate: editDueDate || null,
+    };
+
+    const previous = task;
     setError(null);
+    setTaskBusy(task.id, true);
+    setEditingId(null);
+    // Optimistic update
+    setTasks((prev) => sortTasks(prev.map((t) => (t.id === task.id ? { ...t, ...patch } : t))));
+
     try {
-      await updateTask(id, {
-        title: editTitle.trim(),
-        description: editDescription.trim(),
-        priority: editPriority,
-        dueDate: editDueDate || null,
-      });
-      setEditingId(null);
-      await loadTasks();
+      const updated = await updateTask(task.id, patch);
+      setTasks((prev) => sortTasks(prev.map((t) => (t.id === task.id ? updated : t))));
     } catch (err) {
+      // Roll back & reopen editor so user doesn't lose edits
+      setTasks((prev) => sortTasks(prev.map((t) => (t.id === task.id ? previous : t))));
+      setEditingId(task.id);
       setError(err instanceof Error ? err.message : "Failed to save changes");
+    } finally {
+      setTaskBusy(task.id, false);
     }
   }
 
-  async function handleDelete(task: Task) {
-    const confirmed = window.confirm(`Delete "${task.title}"?`);
-    if (!confirmed) return;
+  async function handleConfirmDelete(task: Task) {
+    if (busyIds.has(task.id)) return;
 
+    setConfirmDeleteId(null);
+    if (editingId === task.id) setEditingId(null);
     setError(null);
+    setTaskBusy(task.id, true);
+
+    const snapshot = tasks;
+    // Optimistic remove
+    setTasks((prev) => prev.filter((t) => t.id !== task.id));
+
     try {
       await deleteTask(task.id);
-      if (editingId === task.id) setEditingId(null);
-      await loadTasks();
     } catch (err) {
+      // Restore on failure
+      setTasks(snapshot);
       setError(err instanceof Error ? err.message : "Failed to delete task");
+    } finally {
+      setTaskBusy(task.id, false);
     }
   }
-
-  const completedCount = tasks.filter((t) => t.completed).length;
 
   return (
     <div className="page">
@@ -146,10 +242,22 @@ export default function App() {
           <h1>Task Manager</h1>
           <p className="subtitle">Create, organize, and track your tasks — backed by Neon PostgreSQL.</p>
         </div>
-        <div className="stats" aria-label="Task summary">
-          <span>{tasks.length} shown</span>
-          <span className="dot" aria-hidden="true">·</span>
-          <span>{completedCount} completed</span>
+        <div className="header-right">
+          <div className="stats" aria-label="Task summary">
+            <span>{counts.total} total</span>
+            <span className="dot" aria-hidden="true">·</span>
+            <span>{counts.active} active</span>
+            <span className="dot" aria-hidden="true">·</span>
+            <span>{counts.completed} done</span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => void loadTasks(false)}
+            disabled={syncing || initialLoading}
+          >
+            {syncing ? "Syncing..." : "Refresh"}
+          </button>
         </div>
       </header>
 
@@ -164,7 +272,7 @@ export default function App() {
 
       <section className="card" aria-labelledby="new-task-heading">
         <h2 id="new-task-heading" className="section-title">New Task</h2>
-        <form onSubmit={handleCreate} className="create-form">
+        <form onSubmit={(e) => void handleCreate(e)} className="create-form">
           <div className="field field-wide">
             <label htmlFor="task-title">Title *</label>
             <input
@@ -250,9 +358,9 @@ export default function App() {
       </section>
 
       <section className="task-list" aria-live="polite">
-        {loading ? (
+        {initialLoading ? (
           <p className="empty-state">Loading tasks...</p>
-        ) : tasks.length === 0 ? (
+        ) : visibleTasks.length === 0 ? (
           <p className="empty-state">
             {search.trim()
               ? "No tasks match your search."
@@ -263,12 +371,18 @@ export default function App() {
                   : "No tasks yet. Add your first task above."}
           </p>
         ) : (
-          tasks.map((task) => {
+          visibleTasks.map((task) => {
             const isEditing = editingId === task.id;
+            const isBusy = busyIds.has(task.id);
+            const isConfirmingDelete = confirmDeleteId === task.id;
+
             return (
-              <article key={task.id} className={`task-card ${task.completed ? "completed" : ""}`}>
+              <article
+                key={task.id}
+                className={`task-card ${task.completed ? "completed" : ""} ${isBusy ? "is-busy" : ""}`}
+              >
                 {isEditing ? (
-                  <form onSubmit={(e) => handleSaveEdit(e, task.id)} className="edit-form">
+                  <form onSubmit={(e) => void handleSaveEdit(e, task)} className="edit-form">
                     <div className="field field-wide">
                       <label htmlFor={`edit-title-${task.id}`}>Title *</label>
                       <input
@@ -314,7 +428,7 @@ export default function App() {
                       />
                     </div>
                     <div className="edit-actions field-full">
-                      <button type="submit" className="btn btn-primary btn-sm">
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={isBusy}>
                         Save
                       </button>
                       <button type="button" className="btn btn-secondary btn-sm" onClick={cancelEdit}>
@@ -328,6 +442,7 @@ export default function App() {
                       <input
                         type="checkbox"
                         checked={task.completed}
+                        disabled={isBusy}
                         onChange={() => void handleToggleComplete(task)}
                         aria-label={`Mark "${task.title}" as ${task.completed ? "active" : "completed"}`}
                       />
@@ -341,16 +456,44 @@ export default function App() {
                       {task.description && <p className="task-desc">{task.description}</p>}
                     </div>
                     <div className="task-actions">
-                      <button type="button" className="btn btn-secondary btn-sm" onClick={() => startEdit(task)}>
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-danger btn-sm"
-                        onClick={() => void handleDelete(task)}
-                      >
-                        Delete
-                      </button>
+                      {isConfirmingDelete ? (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-danger-solid btn-sm"
+                            disabled={isBusy}
+                            onClick={() => void handleConfirmDelete(task)}
+                          >
+                            Confirm
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => setConfirmDeleteId(null)}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            disabled={isBusy}
+                            onClick={() => startEdit(task)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={isBusy}
+                            onClick={() => setConfirmDeleteId(task.id)}
+                          >
+                            Delete
+                          </button>
+                        </>
+                      )}
                     </div>
                   </>
                 )}

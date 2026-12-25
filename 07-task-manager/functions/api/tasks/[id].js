@@ -55,7 +55,10 @@ export async function onRequestDelete(context) {
     const repo = getRepositoryFromEnv(context.env);
     const deleted = await repo.remove(id);
     if (!deleted) return jsonResponse({ error: "Task not found" }, 404);
-    return new Response(null, { status: 204 });
+    return new Response(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
   } catch (err) {
     console.error("DELETE /api/tasks/:id failed:", err);
     const status = err?.message?.includes("DATABASE_URL") ? 503 : 500;

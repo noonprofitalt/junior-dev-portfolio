@@ -1,9 +1,10 @@
-import type { CreateTaskInput, Task, TaskFilter, UpdateTaskInput } from "./types";
+import type { CreateTaskInput, Task, UpdateTaskInput } from "./types";
 
 const BASE_URL = "/api/tasks";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(path, {
+    cache: "no-store",
     headers: { "Content-Type": "application/json", ...options?.headers },
     ...options,
   });
@@ -26,12 +27,8 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
-export function listTasks(filter: TaskFilter, search: string): Promise<Task[]> {
-  const params = new URLSearchParams();
-  if (filter !== "all") params.set("status", filter);
-  if (search.trim()) params.set("search", search.trim());
-  const qs = params.toString();
-  return request<Task[]>(qs ? `${BASE_URL}?${qs}` : BASE_URL);
+export function listTasks(signal?: AbortSignal): Promise<Task[]> {
+  return request<Task[]>(BASE_URL, { signal });
 }
 
 export function createTask(input: CreateTaskInput): Promise<Task> {
