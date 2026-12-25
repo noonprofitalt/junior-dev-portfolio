@@ -31,6 +31,7 @@ Every demo below runs on an **isolated Cloudflare Pages deployment** with **100%
 | [`./03-globalworkforce-erp-original`](./03-globalworkforce-erp-original) | **GlobalWorkforce ERP (Original)** — Initial Full-Stack ERP | [suhara-erp.pages.dev](https://suhara-erp.pages.dev) | React 18, TypeScript, Vite 6, Express 5, Socket.IO, Supabase, PostgreSQL, Gemini AI | Original foundation before evolving into `MYAgancyDev ERP` (full SQL schemas & RLS hardening scripts) |
 | [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Portal + Admin Dashboard | [suhara-apply.pages.dev](https://suhara-apply.pages.dev) | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers (R2) | Edge Worker R2 file storage API, virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
 | [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling | [Standalone Repo](https://github.com/noonprofitalt/globalworkforce-erp-mcp) | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | 4 Zod-validated MCP tools over `stdio`, DI architecture (`tools.js`), `node --test` unit tests (**5/5 passing**), Firestore/Storage rules |
+| [`./06-suhara-website`](./06-suhara-website) | **Suhara Foreign Employment Agency Website** — Multilingual Marketing Site | [demo-suhara-website.pages.dev](https://demo-suhara-website.pages.dev) | React 19, TypeScript, Vite 6, i18next (EN/SI/TA), Framer Motion, React Hook Form, Zod | Destinations, services, contact/map integration, and Zod-validated lead-capture flow (simulated backend) |
 
 > **Live App Privacy Note:** The production links above open cleanly to the public login / bilingual application screens — no private candidate records are exposed publicly. Use the **Live Interactive Demos** section at the top to explore every workflow safely with no login required.
 
@@ -85,21 +86,24 @@ Short on time? Jump straight to the strongest files by engineering area:
 - **Fuzzing, Concurrency & 2,000-Row CSV Stress Tests:** [`01-suhara-lingua/tests/deep-and-stress.test.ts`](./01-suhara-lingua/tests/deep-and-stress.test.ts)
 - **Playwright End-to-End Tests:** [`02-myagancydev-erp/e2e/workflows.spec.ts`](./02-myagancydev-erp/e2e/workflows.spec.ts)
 - **MCP Server Unit Tests (`node --test`, 5/5 passing):** [`05-globalworkforce-erp-mcp/test/tools.test.js`](./05-globalworkforce-erp-mcp/test/tools.test.js)
+- **R2 Worker & DB Retry Security Tests (`node --test`, 4/4 passing):** [`04-suhara-portal/worker/security.test.mjs`](./04-suhara-portal/worker/security.test.mjs)
 
 ### 5. Architecture, OpenAPI & Security Documentation
 - **C4 Architecture Model:** [`02-myagancydev-erp/docs/architecture/C4_MODEL.md`](./02-myagancydev-erp/docs/architecture/C4_MODEL.md)
 - **OpenAPI Specification:** [`02-myagancydev-erp/docs/api/openapi.yaml`](./02-myagancydev-erp/docs/api/openapi.yaml)
 - **Security Design Doc:** [`02-myagancydev-erp/docs/SECURITY.md`](./02-myagancydev-erp/docs/SECURITY.md)
-- **Screenshots Folder (add anonymized UI captures here):** [`docs/screenshots/`](./docs/screenshots/)
+- **Screenshots Folder:** [`docs/screenshots/`](./docs/screenshots/)
 
 ---
 
 ## Programming Languages & Technical Skills
 
-- **Languages:** TypeScript, JavaScript (ES6+ / Node.js), SQL (PostgreSQL), HTML5, CSS3
+- **Languages (Proficient):** TypeScript, JavaScript (ES6+ / Node.js), SQL (PostgreSQL), HTML5, CSS3
+- **Languages (Familiar / Coursework):** C# (.NET), C++, Java, Python, R, PowerShell, Bash / Linux CLI
 - **Frontend:** React (18 & 19), Next.js (App Router), Vite, Tailwind CSS, TanStack React Query, TanStack Virtual, Chart.js / Recharts, Socket.IO Client
 - **Backend & APIs:** Node.js, Express 5, Next.js API Routes, Cloudflare Workers, REST APIs, Zod / Joi validation, JWT & HMAC-SHA256 auth, Model Context Protocol (MCP)
 - **Databases & BaaS:** PostgreSQL (Neon Serverless, `pg`), Prisma, Firebase / Firestore, Supabase
+- **Infrastructure & Networking:** Windows Server & PC Administration (Active Directory, Group Policy, DNS/DHCP, Hyper-V), Linux Admin, CCNA-level Networking
 - **Testing & Tooling:** Vitest, React Testing Library, Playwright (E2E), Node built-in test runner (`node --test`), Git & GitHub Actions, ESLint, Prettier, Husky, Cloudflare Pages / Wrangler
 
 ---
