@@ -1,21 +1,97 @@
-# GlobalWorkforce ERP (Original)
+# Global Workforce ERP
 
-This is the **original** repository (`caditare-profile-done`, kept private for client/history safety) that served as the initial full-stack foundation for **MYAgancyDev ERP** (`../02-myagancydev-erp`).
+A comprehensive recruitment and workforce management system built with React, TypeScript, and Google Gemini AI.
 
-## What Changed From Original -> `MYAgancyDev ERP`
+## 🚀 Features
 
-| Area | Original (`caditare-profile-done`) | Evolved (`MYAgancyDev ERP`) |
-| :--- | :--- | :--- |
-| React | React `18.3.1` | React `19.2.4` |
-| Backend / Realtime | Express 5 + Socket.IO + PostgreSQL (`pg`) | Express 5 + Socket.IO + PostgreSQL (`pg`) |
-| Cloud / BaaS | Supabase | Supabase + Firebase |
-| AI Integration | Google Gemini (`@google/genai`, `@google/generative-ai`) | Google Gemini + standalone MCP Server (`../05-globalworkforce-erp-mcp`) |
-| Testing | Vitest + React Testing Library + Playwright E2E | Vitest + React Testing Library + Playwright E2E |
+- **Candidate Management**: Track candidates through the entire recruitment workflow from registration to departure
+- **AI-Powered Analysis**: Leverage Google Gemini for candidate analysis and job matching
+- **Compliance Tracking**: Monitor passport and police clearance validity with automated alerts
+- **Document Management**: Centralized document handling with version control and approval workflows
+- **Real-time Analytics**: Dashboard with KPIs, bottleneck detection, and performance metrics
+- **Employer CRM**: Manage partner relationships, quotas, and commission tracking
+- **Team Collaboration**: Built-in chat system with context-aware messaging
 
-## Key Features
-- Candidate lifecycle tracking (registration -> compliance -> departure)
-- AI-powered candidate analysis & job matching (Google Gemini)
-- Employer CRM, document versioning, compliance alerts, real-time analytics (Recharts)
-- Built-in team chat with Socket.IO, RBAC, and Husky/ESLint/Prettier/GitHub Actions CI
+## 🛠️ Tech Stack
 
-> Full source code is available privately in `noonprofitalt/caditare-profile-done` (available via read-only collaborator invite on request).
+- **Frontend**: React 18, TypeScript, React Router
+- **Styling**: Vanilla CSS with modern design patterns
+- **AI Integration**: Google Generative AI (Gemini 1.5 Flash)
+- **Charts**: Recharts for data visualization
+- **Testing**: Vitest + React Testing Library (unit), Playwright (E2E)
+- **Code Quality**: ESLint, Prettier, Husky pre-commit hooks
+- **CI/CD**: GitHub Actions
+
+## 📦 Quick Start
+
+### Prerequisites
+- Node.js 18.x or 20.x
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd caditare-profile-done
+
+# Install dependencies
+npm install
+
+# Set up environment variables (optional)
+cp .env.local.example .env.local
+# Add your Google Gemini API key to .env.local or configure it in Settings
+```
+
+### Development
+
+```bash
+# Start development server
+npm run dev
+
+# Run unit tests
+npm run test
+
+# Run E2E tests
+npm run test:e2e
+
+# Lint code
+npm run lint
+```
+
+### Build
+
+```bash
+# Create production build
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## 🧪 Testing
+
+- **Unit Tests**: `npm run test` - Fast component and logic tests with Vitest
+- **E2E Tests**: `npm run test:e2e` - Browser automation tests with Playwright
+- **Coverage**: `npm run test:coverage` - Generate test coverage report
+
+## 📚 Documentation
+
+For detailed architecture, testing strategies, and contribution guidelines, see [DEVELOPER.md](./DEVELOPER.md).
+
+## 🔑 Configuration
+
+### Google Gemini API Key
+1. Navigate to Settings in the application
+2. Enter your Google Gemini API key
+3. The key is stored locally in your browser
+
+## 🤝 Contributing
+
+1. Ensure all tests pass: `npm run test && npm run test:e2e`
+2. Lint your code: `npm run lint`
+3. Pre-commit hooks will automatically run linting before each commit
+
+## 📄 License
+
+Private - All rights reserved

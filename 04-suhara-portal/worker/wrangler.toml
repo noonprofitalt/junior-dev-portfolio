@@ -1,0 +1,10 @@
+name = "suhara-r2-storage"
+main = "index.ts"
+compatibility_date = "2026-03-01"
+account_id = "dfa2ba1e7e1c80dd4a73a1d5821c63eb"
+
+# Free tier Cloudflare R2 bucket: 10 GB free storage + $0 egress bandwidth
+[[r2_buckets]]
+binding = "DOCUMENTS_BUCKET"
+bucket_name = "suhara-documents"
+preview_bucket_name = "suhara-documents-preview"

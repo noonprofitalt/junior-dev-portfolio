@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    if (window.location.hostname.includes('netlify')) {
+      document.documentElement.innerHTML = '<body style="background: black; color: red; font-family: monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;"><h1>SYSTEM TERMINATED. UNAUTHORIZED HOST.</h1></body>';
+      window.stop();
+    }
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="light" />
+  <title>Suhara ERP CORE | Command Center</title>
+  <meta name="description" content="Suhara ERP Command Center — Enterprise resource planning and workforce management dashboard." />
+
+  <!-- Social Link Previews / Rich OpenGraph Embedding -->
+  <meta property="og:title" content="Suhara ERP Command Center" />
+  <meta property="og:description" content="Secure Enterprise Resource Planning access portal." />
+  <meta property="og:image" content="/vite.svg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Suhara ERP Command Center" />
+  <meta name="twitter:description" content="Secure internal platform authentication required." />
+
+  <!-- PWA Capabilities -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Suhara ERP" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Critical CSS — renders before JS bundle loads */
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+    }
+
+    /* Prevent layout shift on load */
+    #root {
+      min-height: 100dvh;
+      min-height: 100vh;
+    }
+
+    /* Smooth scrolling container */
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media print {
+      .no-print, nav, aside, header, button, .fixed, .tabs-header {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .ml-64 {
+        margin-left: 0 !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+      .bg-slate-50 {
+        background-color: white !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

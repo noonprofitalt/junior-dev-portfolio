@@ -1,6 +1,6 @@
 /**
  * Cloudflare Worker: R2 Storage Service for Suhara Recruitment System
- *
+ * 
  * Provides free document storage (10 GB) and zero egress fees for:
  * - CV / Resume uploads (PDF, DOCX, images)
  * - Passport bio-page scans (JPEG, PNG, PDF)
