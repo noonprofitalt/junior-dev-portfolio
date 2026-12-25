@@ -1,0 +1,52 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  mcp-server-tests:
+    name: MCP Server Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-globalworkforce-erp-mcp
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run MCP unit tests
+        run: npm test
+
+  suhara-lingua-unit-tests:
+    name: Suhara Lingua Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01-suhara-lingua
+    env:
+      SESSION_SECRET: ci-unit-test-secret-key-at-least-32-chars
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run core unit tests (offline)
+        run: node --import ./tests/alias-register.mjs --test tests/core.test.ts

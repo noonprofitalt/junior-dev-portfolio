@@ -53,7 +53,7 @@ export const HeroBanner: React.FC<{ className?: string }> = ({ className = '' })
             key={banner.id}
             src={banner.src}
             alt={banner.alt}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1200 ease-in-out pointer-events-none will-change-[opacity] ${
+            className={`absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-1200 ease-in-out pointer-events-none will-change-[opacity] ${
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'
             }`}
             loading={index === 0 ? 'eager' : 'lazy'}

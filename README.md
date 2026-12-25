@@ -1,5 +1,6 @@
 # Junior Software Developer Portfolio — Code Showcase
 
+[![Portfolio CI](https://github.com/noonprofitalt/junior-dev-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/noonprofitalt/junior-dev-portfolio/actions/workflows/ci.yml)
 [![MCP Server CI](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml)
 
 Welcome! This repository is a **single, curated showcase** containing **sanitized copies** of my full-stack software engineering projects. My original private repositories remain untouched and hold the full commit histories (`suhara-lingua`: 49+ commits, `MYAgancyDev-ERP`: 92+ commits).
