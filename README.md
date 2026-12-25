@@ -8,13 +8,15 @@ Welcome! This repository is a **single, curated showcase** containing **sanitize
 
 ## Projects at a Glance
 
-| Folder | Project | Stack | Key Highlights |
-| :--- | :--- | :--- | :--- |
-| [`./01-suhara-lingua`](./01-suhara-lingua) | **Suhara Lingua** — CEFR English Assessment & Verification Portal | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Neon Serverless PostgreSQL, Prisma, Cloudflare Pages | HMAC-SHA256 session auth, RBAC, anti-cheat protections, voice recording (`MediaRecorder`), public SHA-256 credential verification, RFC-4180 CSV import, unit & stress tests |
-| [`./02-myagancydev-erp`](./02-myagancydev-erp) | **MYAgancyDev ERP** — Recruitment & Workforce Management ERP | React 19, TypeScript, Vite 6, Express 5, Socket.IO, Firebase, Supabase, PostgreSQL, Gemini AI, Tailwind CSS | REST API + security middleware, real-time chat, Kanban pipeline, compliance tracking, Vitest + Playwright E2E, GitHub Actions CI/CD |
-| [`./03-globalworkforce-erp-original`](./03-globalworkforce-erp-original) | **GlobalWorkforce ERP (Original)** — Initial Full-Stack ERP | React 18, TypeScript, Vite 6, Express 5, Socket.IO, Supabase, PostgreSQL, Gemini AI | Original foundation before evolving into `MYAgancyDev ERP` (full SQL schemas & RLS hardening scripts) |
-| [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Portal + Admin Dashboard | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers (R2) | Edge Worker R2 file storage API, virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
-| [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | 4 Zod-validated MCP tools over `stdio` + Firestore/Storage security rules *(also standalone at [`globalworkforce-erp-mcp`](https://github.com/noonprofitalt/globalworkforce-erp-mcp))* |
+| Folder | Project | Live URL | Stack | Key Highlights |
+| :--- | :--- | :--- | :--- | :--- |
+| [`./01-suhara-lingua`](./01-suhara-lingua) | **Suhara Lingua** — CEFR English Assessment & Verification Portal | [suhara-lingua.pages.dev](https://suhara-lingua.pages.dev) | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Neon Serverless PostgreSQL, Prisma, Cloudflare Pages | HMAC-SHA256 session auth, RBAC, anti-cheat protections, voice recording (`MediaRecorder`), public SHA-256 credential verification, RFC-4180 CSV import, unit & stress tests |
+| [`./02-myagancydev-erp`](./02-myagancydev-erp) | **MYAgancyDev ERP** — Recruitment & Workforce Management ERP | [suhara-erp.pages.dev](https://suhara-erp.pages.dev) | React 19, TypeScript, Vite 6, Express 5, Socket.IO, Firebase, Supabase, PostgreSQL, Gemini AI, Tailwind CSS | REST API + security middleware, real-time chat, Kanban pipeline, compliance tracking, Vitest + Playwright E2E, GitHub Actions CI/CD |
+| [`./03-globalworkforce-erp-original`](./03-globalworkforce-erp-original) | **GlobalWorkforce ERP (Original)** — Initial Full-Stack ERP | *(private repo origin)* | React 18, TypeScript, Vite 6, Express 5, Socket.IO, Supabase, PostgreSQL, Gemini AI | Original foundation before evolving into `MYAgancyDev ERP` (full SQL schemas & RLS hardening scripts) |
+| [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Portal + Admin Dashboard | [suhara-apply.pages.dev](https://suhara-apply.pages.dev) | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers (R2) | Edge Worker R2 file storage API, virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
+| [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling | [Standalone Repo](https://github.com/noonprofitalt/globalworkforce-erp-mcp) | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | 4 Zod-validated MCP tools over `stdio`, DI architecture (`tools.js`), `node --test` unit tests (**5/5 passing**), Firestore/Storage rules |
+
+> **Live App Privacy Note:** The production links above open cleanly to the public login / bilingual application screens — no private candidate records are exposed publicly.
 
 ---
 
@@ -60,6 +62,7 @@ Short on time? Jump straight to the strongest files by engineering area:
 - **Unit Tests:** [`01-suhara-lingua/tests/core.test.ts`](./01-suhara-lingua/tests/core.test.ts)
 - **Fuzzing, Concurrency & 2,000-Row CSV Stress Tests:** [`01-suhara-lingua/tests/deep-and-stress.test.ts`](./01-suhara-lingua/tests/deep-and-stress.test.ts)
 - **Playwright End-to-End Tests:** [`02-myagancydev-erp/e2e/workflows.spec.ts`](./02-myagancydev-erp/e2e/workflows.spec.ts)
+- **MCP Server Unit Tests (`node --test`, 5/5 passing):** [`05-globalworkforce-erp-mcp/test/tools.test.js`](./05-globalworkforce-erp-mcp/test/tools.test.js)
 
 ---
 
@@ -75,6 +78,6 @@ Short on time? Jump straight to the strongest files by engineering area:
 
 ## Areas I'm Actively Improving
 
-- **Consistent test coverage across all services:** Strong unit/stress tests in `01-suhara-lingua` and Vitest/Playwright in `02-myagancydev-erp`; planning automated tests for `05-globalworkforce-erp-mcp` and `04-suhara-portal`.
+- **Consistent test coverage across all services:** Strong unit/stress tests in `01-suhara-lingua`, Vitest/Playwright in `02-myagancydev-erp`, and mocked unit tests in `05-globalworkforce-erp-mcp`; next up is automated test coverage for `04-suhara-portal`.
 - **Architecture & repo hygiene:** Keeping docs aligned with dependencies, consolidating config files, and reducing duplicate libraries.
 - **Core backend & CS fundamentals:** Deepening SQL query tuning/indexing, data structures & algorithms, and backend patterns beyond the TypeScript/Node.js ecosystem.
