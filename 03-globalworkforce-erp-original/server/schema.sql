@@ -89,6 +89,21 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
 
+-- 7. Performance Indexes (supports EXPLAIN ANALYZE index scans on admin queries)
+CREATE INDEX IF NOT EXISTS idx_profiles_role_status
+  ON public.profiles (role, status);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at_desc
+  ON public.audit_logs (created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_user_created
+  ON public.audit_logs (user_id, created_at DESC);
+
+-- Example EXPLAIN ANALYZE check:
+-- EXPLAIN (ANALYZE, BUFFERS)
+-- SELECT id, action, created_at FROM public.audit_logs
+-- ORDER BY created_at DESC LIMIT 50;
+
 -- 7. Trigger to update last_login on Sign In (Optional - usually handled by app logic or auth hooks)
 -- Setup Storage Bucket for Avatars
 -- INSERT INTO storage.buckets (id, name, public) VALUES ('avatars', 'avatars', true);

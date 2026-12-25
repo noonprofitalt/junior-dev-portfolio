@@ -50,3 +50,18 @@ jobs:
 
       - name: Run core unit tests (offline)
         run: node --import ./tests/alias-register.mjs --test tests/core.test.ts
+
+  security-boundary-tests:
+    name: Security Boundary Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run R2 Worker & DB retry security tests
+        run: node --test 04-suhara-portal/worker/security.test.mjs

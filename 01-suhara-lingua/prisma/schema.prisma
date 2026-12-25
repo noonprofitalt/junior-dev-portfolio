@@ -27,6 +27,9 @@ model Candidate {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   attempts    TestAttempt[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([branchId, status])
 }
 
 model Question {
@@ -40,6 +43,8 @@ model Question {
   explanation   String?
   orderIndex    Int      @default(0)
   createdAt     DateTime @default(now())
+
+  @@index([section, cefrTier, orderIndex])
 }
 
 model TestAttempt {
@@ -61,4 +66,7 @@ model TestAttempt {
   workplaceReadiness String    @default("")
   answers            Json?     // Map of questionId -> CandidateAnswer
   createdAt          DateTime  @default(now())
+
+  @@index([candidateId, submittedAt(sort: Desc)])
+  @@index([cefrLevel, scorePercentage])
 }
