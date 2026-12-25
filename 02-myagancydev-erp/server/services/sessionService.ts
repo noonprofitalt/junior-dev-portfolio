@@ -7,7 +7,32 @@ import { query } from '../database';
 import { SecurityConfigService } from './securityConfigService';
 
 let activeSessions = SessionStore.loadSessions();
-let blacklistedTokens = new Set<string>();
+
+/**
+ * Pluggable revocation store interface.
+ * Defaults to an in-memory Set for single-instance deployments; swap with a
+ * Redis-backed implementation when scaling horizontally across multiple nodes.
+ */
+export interface TokenBlacklistStore {
+    add(tokenId: string): void;
+    has(tokenId: string): boolean;
+}
+
+const inMemoryBlacklist = new Set<string>();
+let blacklistStore: TokenBlacklistStore = {
+    add: (tokenId: string) => { inMemoryBlacklist.add(tokenId); },
+    has: (tokenId: string) => inMemoryBlacklist.has(tokenId),
+};
+
+export function setTokenBlacklistStore(store: TokenBlacklistStore) {
+    blacklistStore = store;
+}
+
+// Backwards-compatible reference for existing exports
+const blacklistedTokens = {
+    add: (id: string) => blacklistStore.add(id),
+    has: (id: string) => blacklistStore.has(id),
+};
 
 export const SessionService = {
     trackRequest: (req: Request) => {
@@ -109,14 +134,13 @@ export const SessionService = {
                 });
             }
 
-            // 3. Automated Admin Notification (assuming 'system-admin' is the main admin id, or we log universally)
+            // 3. Automated Admin Notification (parameterized query to prevent SQL injection)
             try {
-                // This alerts the admin interface that a forced revocation occurred.
-                await query(`
-                    INSERT INTO chat_notifications (id, user_id, type, title, message, is_read, created_at)
-                    VALUES (gen_random_uuid(), 'system-admin', 'security_alert', 'Session Revoked', 
-                    'A session for ${session.userName} from ${session.ip} was forcefully revoked.', false, NOW())
-                `);
+                await query(
+                    `INSERT INTO chat_notifications (id, user_id, type, title, message, is_read, created_at)
+                     VALUES (gen_random_uuid(), 'system-admin', 'security_alert', 'Session Revoked', $1, false, NOW())`,
+                    [`A session for ${session.userName} from ${session.ip} was forcefully revoked.`]
+                );
             } catch (e) {
                 console.error('Pushed security notification to Mock DB (or query failed)');
             }

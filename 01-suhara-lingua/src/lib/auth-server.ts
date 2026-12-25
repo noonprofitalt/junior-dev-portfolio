@@ -14,11 +14,13 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 function getSigningSecret(): string {
-  return (
-    process.env.SESSION_SECRET ||
-    process.env.DATABASE_URL ||
-    'suhara-lingua-ll2185-edge-signing-key'
-  );
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 16) {
+    throw new Error(
+      'FATAL: SESSION_SECRET environment variable must be set (min 16 characters). Refusing to fall back to a hardcoded secret or DATABASE_URL.'
+    );
+  }
+  return secret;
 }
 
 function toBase64Url(bytes: Uint8Array): string {
