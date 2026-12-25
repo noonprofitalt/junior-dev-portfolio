@@ -1,0 +1,44 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+    
+    // Attachments for candidate profiles
+    match /documents/{fileName} {
+      // Any authenticated user can upload documents
+      allow write: if isAuthenticated();
+      // Any authenticated user can read documents
+      allow read: if isAuthenticated();
+    }
+    
+    // Chat attachments
+    match /chat_attachments/{fileName} {
+      // Any authenticated user can upload chat attachments
+      allow write: if isAuthenticated();
+      // Any authenticated user can read chat attachments
+      allow read: if isAuthenticated();
+    }
+
+    // Passports and other candidate artifacts
+    match /passports/{fileName} {
+      allow write, read: if isAuthenticated();
+    }
+    match /medical/{fileName} {
+      allow write, read: if isAuthenticated();
+    }
+    match /reference_checks/{fileName} {
+      allow write, read: if isAuthenticated();
+    }
+    match /avatars/{fileName} {
+      allow write, read: if isAuthenticated();
+    }
+  }
+}

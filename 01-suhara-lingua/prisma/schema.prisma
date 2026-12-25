@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Branch {
+  id         String      @id @default(cuid())
+  name       String      @unique
+  code       String?     @unique
+  createdAt  DateTime    @default(now())
+  candidates Candidate[]
+}
+
+model Candidate {
+  id          String        @id @default(cuid())
+  fullName    String
+  targetRole  String
+  token       String        @unique
+  status      String        @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED, TIMED_OUT
+  branchId    String?
+  branch      Branch?       @relation(fields: [branchId], references: [id])
+  branchName  String        @default("Main Office")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  attempts    TestAttempt[]
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  section       String   // GRAMMAR, VOCABULARY, READING
+  cefrTier      String   // A1, A2, B1, B2, C1, C2
+  prompt        String
+  passage       String?
+  options       Json     // Array of 4 string options
+  correctAnswer Int      // 0, 1, 2, 3
+  explanation   String?
+  orderIndex    Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model TestAttempt {
+  id                 String    @id @default(cuid())
+  candidateId        String
+  candidate          Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  status             String    @default("COMPLETED")
+  startedAt          DateTime  @default(now())
+  submittedAt        DateTime?
+  timeSpentSeconds   Int       @default(0)
+  tabSwitchCount     Int       @default(0)
+  totalQuestions     Int       @default(0)
+  correctCount       Int       @default(0)
+  scorePercentage    Float     @default(0)
+  grammarScore       Float     @default(0)
+  vocabularyScore    Float     @default(0)
+  readingScore       Float     @default(0)
+  cefrLevel          String    @default("A1")
+  workplaceReadiness String    @default("")
+  answers            Json?     // Map of questionId -> CandidateAnswer
+  createdAt          DateTime  @default(now())
+}

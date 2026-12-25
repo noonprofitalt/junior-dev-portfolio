@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Secrets & local credentials
+serviceAccountKey.json
+.env
+.env.*
+!.env.example
+
+# Local one-off scripts
+setupAdmin.js
+
+# OS / Editor
+.DS_Store
+Thumbs.db

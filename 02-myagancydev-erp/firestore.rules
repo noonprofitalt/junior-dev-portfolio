@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Candidates: Only authenticated users can read/write
+    match /candidates/{candidateId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Users: Users can read all, but write only their own profile
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Finance Transactions: Only authenticated users
+    match /finance_transactions/{transactionId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Invoices: Only authenticated users
+    match /invoices/{invoiceId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Chat Channels: Authenticated users can read/write
+    match /channels/{channelId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Chat Messages: Authenticated users can read/write
+    match /messages/{messageId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Demand Orders: Authenticated users can read/write
+    match /demand_orders/{orderId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Employers: Authenticated users can read/write
+    match /employers/{employerId} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Config: Public read, no write
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Welcome! This repository is a **single, curated showcase** containing **sanitized copies** of my key full-stack software engineering projects. My original private repositories remain untouched (and hold the full commit histories, environment configs, and private client/agency data).
 
-> **Note for Reviewers:** All `.env` files, API keys, service accounts, `node_modules`, build artifacts, and private client records have been intentionally excluded from this showcase.
+> **Note for Reviewers:** All `.env` files, API keys, service accounts, `node_modules`, build artifacts, and private client records have been intentionally excluded or redacted from this showcase.
 
 ---
 
@@ -12,9 +12,9 @@ Welcome! This repository is a **single, curated showcase** containing **sanitize
 | :--- | :--- | :--- | :--- |
 | [`./01-suhara-lingua`](./01-suhara-lingua) | **Suhara Lingua** — CEFR English Assessment & Verification Portal | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Neon Serverless PostgreSQL, Prisma, Cloudflare Pages | HMAC-SHA256 session auth, RBAC, anti-cheat protections, in-browser voice recording (`MediaRecorder`), public SHA-256 credential verification, RFC-4180 CSV bulk import, unit & stress test suite |
 | [`./02-myagancydev-erp`](./02-myagancydev-erp) | **MYAgancyDev ERP** — Recruitment & Workforce Management ERP | React 19, TypeScript, Vite 6, Express 5, Socket.IO, Firebase, Supabase, PostgreSQL, Gemini AI, Tailwind CSS | Full-stack REST API with middleware (`auth`, `rateLimiting`, `securityConstraints`, `validation`), real-time chat, Kanban pipeline, compliance tracking, Vitest + Playwright E2E, GitHub Actions CI/CD |
-| [`./03-globalworkforce-erp-original`](./03-globalworkforce-erp-original) | **GlobalWorkforce ERP (Original)** — Initial Full-Stack ERP Architecture | React 18, TypeScript, Vite 6, Express 5, Socket.IO, Supabase, PostgreSQL, Gemini AI | Original foundation of the recruitment ERP before evolving into `MYAgancyDev ERP` (separate repo: `caditare-profile-done`, private) |
-| [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Application Portal + Admin Dashboard | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers | Edge Worker API (`worker/index.ts`), virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
-| [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling Server | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | Exposes 4 validated MCP tools (`list_leads`, `update_lead_status`, `list_jobs`, `create_job`) over `stdio` + Firestore/Storage security rules *(also available standalone at [`globalworkforce-erp-mcp`](https://github.com/noonprofitalt/globalworkforce-erp-mcp))* |
+| [`./03-globalworkforce-erp-original`](./03-globalworkforce-erp-original) | **GlobalWorkforce ERP (Original)** — Initial Full-Stack ERP Architecture | React 18, TypeScript, Vite 6, Express 5, Socket.IO, Supabase, PostgreSQL, Gemini AI | Original foundation of the recruitment ERP before evolving into `MYAgancyDev ERP` (original private repo: `caditare-profile-done`) |
+| [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Application Portal + Admin Dashboard | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers (R2) | Edge Worker R2 storage API (`worker/index.ts`), virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
+| [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling Server | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | Exposes 4 validated MCP tools (`list_leads`, `update_lead_status`, `list_jobs`, `create_job`) over `stdio` + Firestore/Storage security rules *(also standalone at [`globalworkforce-erp-mcp`](https://github.com/noonprofitalt/globalworkforce-erp-mcp))* |
 
 ---
 

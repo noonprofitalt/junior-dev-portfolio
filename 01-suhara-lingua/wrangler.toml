@@ -1,0 +1,8 @@
+name = "suhara-lingua"
+compatibility_date = "2026-11-15"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".open-next/pages-deploy"
+
+[vars]
+DATABASE_URL = "postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require"
+NEXT_PUBLIC_APP_URL = "https://suhara-lingua.pages.dev"
