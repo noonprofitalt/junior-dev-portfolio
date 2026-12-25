@@ -9,6 +9,19 @@ Welcome! This repository is a **single, curated showcase** containing **sanitize
 
 ---
 
+## Try Live Interactive Demos (No Login Required)
+
+Every demo below runs on an **isolated Cloudflare Pages deployment** with **100% synthetic sample data** and **zero connection to production databases** (original live systems remain auth-protected):
+
+| App | Live Interactive Demo | What You Can Test |
+| :--- | :--- | :--- |
+| **Suhara Lingua** *(Assessment & Verification)* | **[demo-suhara-lingua.pages.dev](https://demo-suhara-lingua.pages.dev)** | Admin Dashboard, [35-Q Sample Test](https://demo-suhara-lingua.pages.dev/t/demo-dulsco-qb1), and [CEFR Certificate](https://demo-suhara-lingua.pages.dev/verify/demo-completed-1) — real scoring engine |
+| **MYAgancyDev ERP** *(Full-Stack ERP)* | **[demo-myagancyerp.pages.dev](https://demo-myagancyerp.pages.dev)** | Auto-login `Demo Admin`: Dashboard KPIs (`$4,050` pipeline, 30 candidates), Kanban, Jobs, Partners, Finance |
+| **Suhara Candidate Portal & CRM** | **[demo-suhara-portal.pages.dev](https://demo-suhara-portal.pages.dev)** | Bilingual Application Form ⇄ **Admin CRM** switcher (`localStorage` mock — submit a form and see it live in CRM) |
+| **Suhara Agency Website** | **[demo-suhara-website.pages.dev](https://demo-suhara-website.pages.dev)** | Marketing site with Destinations, Services, Contact & simulated backend |
+
+---
+
 ## Projects at a Glance
 
 | Folder | Project | Live URL | Stack | Key Highlights |
@@ -19,7 +32,7 @@ Welcome! This repository is a **single, curated showcase** containing **sanitize
 | [`./04-suhara-portal`](./04-suhara-portal) | **Suhara Candidate Portal & CRM** — Portal + Admin Dashboard | [suhara-apply.pages.dev](https://suhara-apply.pages.dev) | React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, Supabase, Cloudflare Workers (R2) | Edge Worker R2 file storage API, virtualized tables (`@tanstack/react-virtual`), Chart.js analytics, PDF dossier generation (`jsPDF`) |
 | [`./05-globalworkforce-erp-mcp`](./05-globalworkforce-erp-mcp) | **GlobalWorkforce ERP MCP Server** — AI-Agent Tooling | [Standalone Repo](https://github.com/noonprofitalt/globalworkforce-erp-mcp) | Node.js, `@modelcontextprotocol/sdk`, Firebase Admin SDK (Firestore), Zod v4 | 4 Zod-validated MCP tools over `stdio`, DI architecture (`tools.js`), `node --test` unit tests (**5/5 passing**), Firestore/Storage rules |
 
-> **Live App Privacy Note:** The production links above open cleanly to the public login / bilingual application screens — no private candidate records are exposed publicly.
+> **Live App Privacy Note:** The production links above open cleanly to the public login / bilingual application screens — no private candidate records are exposed publicly. Use the **Live Interactive Demos** section at the top to explore every workflow safely with no login required.
 
 ---
 
