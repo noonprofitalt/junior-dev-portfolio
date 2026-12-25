@@ -1,5 +1,7 @@
 # GlobalWorkforce ERP MCP Server
 
+[![CI](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml)
+
 A **Model Context Protocol (MCP)** server built with Node.js that connects AI agents (Claude, Antigravity, MCP clients) to a **Firebase Firestore** recruitment ERP database over `stdio`.
 
 ## Tools Exposed
@@ -17,7 +19,16 @@ A **Model Context Protocol (MCP)** server built with Node.js that connects AI ag
 - **MCP SDK:** `@modelcontextprotocol/sdk` (`StdioServerTransport`)
 - **Database:** Firebase Admin SDK (Cloud Firestore)
 - **Validation:** Zod v4
+- **Testing:** Node.js built-in test runner (`node --test`) + GitHub Actions CI
 - **Security Rules:** Included (`firestore.rules`, `storage.rules`)
+
+## Architecture & Testing
+
+Tool registration is isolated in [`tools.js`](./tools.js) via dependency injection (`registerTools(server, db)`), keeping Firebase Admin initialization inside [`index.js`](./index.js). This lets unit tests exercise all tool handlers and error paths against a mock Firestore client with zero live credentials:
+
+```bash
+npm test
+```
 
 ## Security Rules Summary
 

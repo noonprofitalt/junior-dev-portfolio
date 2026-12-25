@@ -1,5 +1,7 @@
 # Junior Software Developer Portfolio — Code Showcase
 
+[![MCP Server CI](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/noonprofitalt/globalworkforce-erp-mcp/actions/workflows/test.yml)
+
 Welcome! This repository is a **single, curated showcase** containing **sanitized copies** of my full-stack software engineering projects. My original private repositories remain untouched and hold the full commit histories (`suhara-lingua`: 49+ commits, `MYAgancyDev-ERP`: 92+ commits).
 
 > **Note for Reviewers:** All `.env` files, API keys, service accounts, `node_modules`, build artifacts, and one-off internal scripts have been removed or redacted. Core application code, SQL schemas, API routes, middleware, and automated tests are intact and directly readable here.
@@ -63,6 +65,12 @@ Short on time? Jump straight to the strongest files by engineering area:
 - **Fuzzing, Concurrency & 2,000-Row CSV Stress Tests:** [`01-suhara-lingua/tests/deep-and-stress.test.ts`](./01-suhara-lingua/tests/deep-and-stress.test.ts)
 - **Playwright End-to-End Tests:** [`02-myagancydev-erp/e2e/workflows.spec.ts`](./02-myagancydev-erp/e2e/workflows.spec.ts)
 - **MCP Server Unit Tests (`node --test`, 5/5 passing):** [`05-globalworkforce-erp-mcp/test/tools.test.js`](./05-globalworkforce-erp-mcp/test/tools.test.js)
+
+### 5. Architecture, OpenAPI & Security Documentation
+- **C4 Architecture Model:** [`02-myagancydev-erp/docs/architecture/C4_MODEL.md`](./02-myagancydev-erp/docs/architecture/C4_MODEL.md)
+- **OpenAPI Specification:** [`02-myagancydev-erp/docs/api/openapi.yaml`](./02-myagancydev-erp/docs/api/openapi.yaml)
+- **Security Design Doc:** [`02-myagancydev-erp/docs/SECURITY.md`](./02-myagancydev-erp/docs/SECURITY.md)
+- **Screenshots Folder (add anonymized UI captures here):** [`docs/screenshots/`](./docs/screenshots/)
 
 ---
 
