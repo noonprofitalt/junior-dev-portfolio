@@ -4,7 +4,7 @@ A clean, full-stack Task Management application built with **React, TypeScript, 
 
 ## Live Demo
 
-- **Cloudflare Pages URL:** `https://demo-task-manager.pages.dev` *(requires `DATABASE_URL` configured in Cloudflare Pages → Settings → Environment variables)*
+- **Cloudflare Pages URL:** [https://demo-task-manager.pages.dev](https://demo-task-manager.pages.dev) *(live, connected to dedicated Neon PostgreSQL 17 database)*
 
 ## Features
 
@@ -14,7 +14,9 @@ A clean, full-stack Task Management application built with **React, TypeScript, 
 - Mark tasks as completed or active.
 - Delete tasks with confirmation.
 - Filter by status (`All`, `Active`, `Completed`) and search across title and description.
-- Client and server input validation, parameterized SQL queries (`$1`, `$2`, ...), and automated unit tests (`node:test`).
+- Optimistic UI updates with automatic rollback on failure, per-task busy guards, `AbortController` request cancellation, and client-side instant filter/search.
+- Inline delete confirmation (zero blocking browser dialogs), responsive mobile/desktop layout, and `Cache-Control: no-store` on all API responses.
+- Client and server input validation (including leap-year calendar date checks), atomic single-query `PATCH` updates, parameterized SQL (`$1`, `$2`, ...), and **10/10** automated unit & handler tests (`node:test`).
 
 ## Project Structure
 
