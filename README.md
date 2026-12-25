@@ -34,6 +34,12 @@ Every demo below runs on an **isolated Cloudflare Pages deployment** with **100%
 
 > **Live App Privacy Note:** The production links above open cleanly to the public login / bilingual application screens — no private candidate records are exposed publicly. Use the **Live Interactive Demos** section at the top to explore every workflow safely with no login required.
 
+## Live Demo Screenshots (Synthetic Data Only)
+
+| Suhara Lingua — Assessment Dashboard | Suhara Portal — Admin CRM |
+| :---: | :---: |
+| ![Suhara Lingua Dashboard](./docs/screenshots/01-suhara-lingua-dashboard.png) | ![Suhara Portal Admin CRM](./docs/screenshots/02-suhara-portal-admin-crm.png) |
+
 ---
 
 ## High-Level Architecture (Across Projects)
